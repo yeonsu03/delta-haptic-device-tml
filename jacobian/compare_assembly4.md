@@ -21,7 +21,7 @@ the same plane.
 | end link | end block fixed to cam | **21 mm link, 4 mm thick** |
 | out-of-plane hinge 2 | none | H2 r 63.5 at the cam face, web 1.0 |
 | cam pivot | r 24, 5 mm below, cam faces outward | **r 85.5, in the sheet plane**, cam turned around |
-| TPU volume | 15.4 cm^3 | 15.7 cm^3 |
+| TPU volume | 11.5 cm^3 | 11.4 cm^3 |
 
 The leg chain changes from R(t)-Pa-R(t) to Pa-R(t)-R(t). The parallelogram keeps the block parallel to the plate, and
 the two parallel hinges with the 21 mm link make the out-of-plane joint. The plate still only translates.
