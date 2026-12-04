@@ -1,0 +1,30 @@
+Material: E = 1190.0 MPa, sigma_cap = 22.4 MPa (Bambu TPU for AMS datasheet, X-Y)
+
+ hinge   t_min   k[N*mm/rad]  eps/deg[%]  M_p[N*mm]  elastic up to [deg]
+ plate    1.00       686.0     0.503      67.20       5.61
+ end      1.00       622.4     0.456      67.20       6.19
+ para     0.50        65.2     0.382       8.40       7.39
+
+Home (theta = 0), plate z = -37.64 mm
+ bends [plate, para, end] deg : [46.869  0.    28.122]
+ strain at min section [%]    : [23.578  0.    12.835] (elastic, i.e. before capping)
+ hinge moments [N*mm]         : [67.2  0.  67.2]
+ motor holding torque dU/dtheta [N*mm] : [67.2 67.2 67.2]
+ uncompensated spring force at plate [N]: [ 0.    -0.    -7.731]
+
+ theta[deg]  z[mm]   tau_each[N*mm]   F_spring_z[N]
+    -20    -45.68     -133.51         20.887
+    -15    -43.91       19.74         -2.777
+    -10    -41.96       67.20         -8.681
+     -5    -39.86       67.20         -8.121
+      0    -37.64       67.20         -7.731
+      5    -35.32       67.20         -7.486
+     10    -32.95       67.20         -7.376
+     15    -30.57       67.20         -7.404
+     20    -28.21       67.20         -7.583
+
+Cartesian spring stiffness at home, motors free [N/mm]:
+ [[ 0.808 -0.    -0.   ]
+ [ 0.     0.808  0.   ]
+ [-0.     0.    -0.138]]
+(capped hinges contribute ~0 stiffness, so this is mainly the still-elastic notches plus the geometric effect of the constant plastic moments)

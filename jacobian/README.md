@@ -57,3 +57,22 @@ At home (θ = 0): plate hinge-plane centre z = −37.64; J [mm/deg] = [[.324 −
 Inverse Jacobian at home (θ̇ = J⁻¹ ṗ, deg/mm):
 J⁻¹ = [[2.058 0 2.197]; [−1.029 1.783 2.197]; [−1.029 −1.783 2.197]]
 Singular values 0.397 / 0.397 / 0.263 mm/deg: xy is equal in every direction; z sensitivity is about 66% of xy.
+
+---
+# Compliance estimate (`delta_flex_compliance.py`, `output_compliance.txt`)
+**Uses no measured values.** Material properties come from the Bambu TPU for AMS datasheet (V1.0, X-Y): E = 1190 MPa, tensile strength 22.4 MPa.
+
+Model: pseudo-rigid-body (PRBM). Each notch is a torsional spring with k = 1/∫ds/(E·I(s)), using the thickness profile h(s) extracted from the STEP.
+The stress-free state is the printed (flat) state. Large bends are capped at the plastic moment M_p = σ·b·t²/4 (elastic–perfectly plastic).
+Links are rigid, so J is unchanged; compliance enters only the statics: τ_motor = Jᵀ F_ext + ∂U/∂θ.
+
+| Hinge | t_min | k [N·mm/rad] | Elastic limit | M_p [N·mm] |
+|---|---|---|---|---|
+| Plate (out-of-plane) | 1.0 | 686 | ≈5.6° | 67.2 |
+| End (out-of-plane) | 1.0 | 622 | ≈6.2° | 67.2 |
+| Parallelogram (in-plane) | 0.5 | 65 | ≈7.4° | 8.4 |
+
+At home (θ = 0) the plate hinge is bent 46.9° (strain ≈ 24%) and the end hinge 28.1° (≈ 13%), far beyond the elastic range (about 2%).
+- Motor holding torque ≈ 67 N·mm (0.067 N·m) per motor. Both hinges sit at M_p, so the torque is nearly independent of E and proportional to σ.
+- Spring force at the plate if uncompensated: about 7.7 N downward (−z).
+- Plate stiffness felt with motors free: Kx ≈ diag(0.81, 0.81, −0.14) N/mm.
